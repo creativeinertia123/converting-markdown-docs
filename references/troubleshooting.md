@@ -16,7 +16,7 @@ pandoc does not consult PATHEXT on Windows, so the `.cmd` shim sitting next to t
 ```
 Error: Could not find Chromium (rev. 1108766). This can occur if either
  1. you did not perform an installation before running the script (e.g. `npm install`) or
- 2. your cache path is incorrectly configured (which is: C:\Users\Administrator\.cache\puppeteer).
+ 2. your cache path is incorrectly configured (which is: C:\Users\<you>\.cache\puppeteer).
 ```
 
 puppeteer 19.11.1 was built against Chrome 113 and looks for it in its own cache. The system Chrome is 158, so puppeteer must be pointed at it explicitly. Two environment variables do that; they are set at user scope in the registry, but any process started before that change — including a long-lived terminal or an IDE — will not see them. Export them inline in scripts and one-off commands.
@@ -27,7 +27,7 @@ Note the `~/.cache/puppeteer` directory is now empty on purpose. Do not let anyt
 
 ```
 error: unexpected comma
-    ┌─ \\?\C:\work\toPB3E1.typ:146:13
+    ┌─ \\?\C:\path\to\doc.typ:146:13
     │
 146 │   margin: (: ,),
     │              ^

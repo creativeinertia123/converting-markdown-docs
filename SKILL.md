@@ -17,7 +17,7 @@ Bash:
 
 ```bash
 export PUPPETEER_EXECUTABLE_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"
-export MERMAID_FILTER_PUPPETEER_CONFIG="C:/Users/Administrator/.mermaid/puppeteer-config.json"
+export MERMAID_FILTER_PUPPETEER_CONFIG="$HOME/.mermaid/puppeteer-config.json"
 
 pandoc in.md -d mmd -o out.pdf --pdf-engine=typst --toc \
   -V papersize=a4 -M margin.x=2.5cm -M margin.y=2.5cm \

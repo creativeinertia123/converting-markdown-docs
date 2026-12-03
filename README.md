@@ -2,7 +2,7 @@
 
 A Kimi Code / Claude Code skill for turning a Markdown file into PDF, Word (`.docx`), or standalone HTML on Windows, including sources that contain Mermaid diagrams and Chinese text.
 
-The point of the skill is to keep an agent from rediscovering the same four traps every time:
+The point of the skill is to keep an agent from rediscovering the same seven traps every time:
 
 - pandoc ignores `PATHEXT` on Windows, so the filter must be named `mermaid-filter.cmd`
 - mermaid-filter needs an explicit Chrome path or it tries to download a 500 MB Chromium
@@ -54,4 +54,4 @@ pandoc in.md -d mmd -o out.html -s --toc --embed-resources
 
 ## Note
 
-The commands and paths in `SKILL.md` are written against one specific Windows machine. Porting it elsewhere means changing the Chrome path, the pandoc defaults path, and the CJK font name.
+`SKILL.md` keeps three things machine-specific on purpose: the Chrome path, the `%APPDATA%\pandoc\defaults\mmd.yaml` defaults file, and the CJK font name. Everything else — the puppeteer config location, the install folder — is written relative to `$HOME`. Porting to another machine means adjusting those three, and dropping `-d mmd` in favour of `-F mermaid-filter.cmd` where the defaults file does not exist.
